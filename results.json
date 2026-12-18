@@ -1,0 +1,527 @@
+{
+  "scenario": "benchmark",
+  "duration_s": 6.2,
+  "screen_fps": 30,
+  "mock_model": {
+    "latency_s": 0.45,
+    "action_token_at_s": 0.22,
+    "seed": 7
+  },
+  "sequential": {
+    "tasks_completed": "4/4",
+    "latency_s_by_task": {
+      "submit": 1.054,
+      "save": 0.849,
+      "settings": 0.57,
+      "profile": 1.048
+    },
+    "latency_p50_s": 0.849,
+    "latency_p95_s": 1.054,
+    "actions_executed": 7,
+    "stale_actions_executed": 3,
+    "invalidated_before_execution": 0,
+    "cancelled_inferences": 0,
+    "model_calls": 11,
+    "model_calls_completed": 11,
+    "model_calls_cancelled": 0,
+    "gated_skips": 0,
+    "frames_observed_or_captured": 11,
+    "frames_dropped_or_skipped": 175,
+    "cost_proxy_tokens": 14960,
+    "pre_click_revalidations": 0,
+    "aborted_before_click": 0,
+    "dry_run_clicks": 0,
+    "actions": [
+      {
+        "t": 0.907,
+        "target": "submit",
+        "x": 800,
+        "y": 600,
+        "generation": 1,
+        "frame_version": 1,
+        "correct": false
+      },
+      {
+        "t": 1.354,
+        "target": "submit",
+        "x": 860,
+        "y": 640,
+        "generation": 1,
+        "frame_version": 2,
+        "correct": true
+      },
+      {
+        "t": 2.377,
+        "target": "cancel",
+        "x": 640,
+        "y": 600,
+        "generation": 2,
+        "frame_version": 2,
+        "correct": false
+      },
+      {
+        "t": 2.829,
+        "target": "save",
+        "x": 720,
+        "y": 600,
+        "generation": 3,
+        "frame_version": 2,
+        "correct": true
+      },
+      {
+        "t": 3.97,
+        "target": "settings",
+        "x": 120,
+        "y": 80,
+        "generation": 4,
+        "frame_version": 2,
+        "correct": true
+      },
+      {
+        "t": 5.497,
+        "target": "profile",
+        "x": 1180,
+        "y": 60,
+        "generation": 5,
+        "frame_version": 3,
+        "correct": false
+      },
+      {
+        "t": 5.948,
+        "target": "profile",
+        "x": 1120,
+        "y": 90,
+        "generation": 5,
+        "frame_version": 4,
+        "correct": true
+      }
+    ]
+  },
+  "concurrent": {
+    "tasks_completed": "4/4",
+    "latency_s_by_task": {
+      "submit": 0.441,
+      "save": 0.226,
+      "settings": 0.222,
+      "profile": 0.439
+    },
+    "latency_p50_s": 0.226,
+    "latency_p95_s": 0.441,
+    "actions_executed": 4,
+    "stale_actions_executed": 0,
+    "invalidated_before_execution": 2,
+    "cancelled_inferences": 1,
+    "model_calls": 7,
+    "model_calls_completed": 0,
+    "model_calls_cancelled": 1,
+    "gated_skips": 5,
+    "frames_observed_or_captured": 183,
+    "frames_dropped_or_skipped": 170,
+    "cost_proxy_tokens": 8660,
+    "pre_click_revalidations": 4,
+    "aborted_before_click": 0,
+    "dry_run_clicks": 4,
+    "actions": [
+      {
+        "t": 0.741,
+        "target": "submit",
+        "x": 860,
+        "y": 640,
+        "generation": 1,
+        "frame_version": 2,
+        "correct": true
+      },
+      {
+        "t": 2.206,
+        "target": "save",
+        "x": 720,
+        "y": 600,
+        "generation": 3,
+        "frame_version": 2,
+        "correct": true
+      },
+      {
+        "t": 3.622,
+        "target": "settings",
+        "x": 120,
+        "y": 80,
+        "generation": 4,
+        "frame_version": 2,
+        "correct": true
+      },
+      {
+        "t": 5.339,
+        "target": "profile",
+        "x": 1120,
+        "y": 90,
+        "generation": 5,
+        "frame_version": 4,
+        "correct": true
+      }
+    ]
+  },
+  "multiseed": {
+    "scenario_count": 10,
+    "random_seeds": 5,
+    "time_scale": 0.5,
+    "note": "latencies in scenario seconds; mock model 450ms/action 220ms scaled with scenario clock",
+    "sequential": {
+      "runs": 10,
+      "tasks_completed": "35/35",
+      "latency_mean_s": 0.733,
+      "latency_p50_s": 0.786,
+      "latency_p95_s": 1.057,
+      "stale_actions_total": 20,
+      "stale_actions_mean_per_run": 2,
+      "invalidated_total": 0,
+      "cancelled_total": 0,
+      "model_calls_mean_per_run": 9,
+      "cost_proxy_mean_per_run": 12240
+    },
+    "concurrent": {
+      "runs": 10,
+      "tasks_completed": "35/35",
+      "latency_mean_s": 0.316,
+      "latency_p50_s": 0.23,
+      "latency_p95_s": 0.464,
+      "stale_actions_total": 0,
+      "stale_actions_mean_per_run": 0,
+      "invalidated_total": 14,
+      "cancelled_total": 20,
+      "model_calls_mean_per_run": 7.1,
+      "cost_proxy_mean_per_run": 8752
+    },
+    "per_scenario": {
+      "benchmark": {
+        "concurrent": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.235,
+          "latency_p95_s": 0.446,
+          "stale_actions_executed": 0,
+          "model_calls": 7
+        },
+        "sequential": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.872,
+          "latency_p95_s": 1.057,
+          "stale_actions_executed": 3,
+          "model_calls": 11
+        }
+      },
+      "rapid_mind_changes": {
+        "concurrent": {
+          "tasks_completed": "3/3",
+          "latency_p50_s": 0.228,
+          "latency_p95_s": 0.23,
+          "stale_actions_executed": 0,
+          "model_calls": 6
+        },
+        "sequential": {
+          "tasks_completed": "3/3",
+          "latency_p50_s": 0.47,
+          "latency_p95_s": 0.479,
+          "stale_actions_executed": 0,
+          "model_calls": 6
+        }
+      },
+      "moving_targets": {
+        "concurrent": {
+          "tasks_completed": "3/3",
+          "latency_p50_s": 0.444,
+          "latency_p95_s": 0.666,
+          "stale_actions_executed": 0,
+          "model_calls": 7
+        },
+        "sequential": {
+          "tasks_completed": "3/3",
+          "latency_p50_s": 0.913,
+          "latency_p95_s": 0.93,
+          "stale_actions_executed": 3,
+          "model_calls": 9
+        }
+      },
+      "noisy_banner": {
+        "concurrent": {
+          "tasks_completed": "3/3",
+          "latency_p50_s": 0.225,
+          "latency_p95_s": 0.23,
+          "stale_actions_executed": 0,
+          "model_calls": 3
+        },
+        "sequential": {
+          "tasks_completed": "3/3",
+          "latency_p50_s": 0.464,
+          "latency_p95_s": 0.472,
+          "stale_actions_executed": 0,
+          "model_calls": 6
+        }
+      },
+      "simultaneous_race": {
+        "concurrent": {
+          "tasks_completed": "2/2",
+          "latency_p50_s": 0.225,
+          "latency_p95_s": 0.244,
+          "stale_actions_executed": 0,
+          "model_calls": 4
+        },
+        "sequential": {
+          "tasks_completed": "2/2",
+          "latency_p50_s": 0.777,
+          "latency_p95_s": 0.786,
+          "stale_actions_executed": 2,
+          "model_calls": 6
+        }
+      },
+      "random_seed1": {
+        "concurrent": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.226,
+          "latency_p95_s": 0.46,
+          "stale_actions_executed": 0,
+          "model_calls": 7
+        },
+        "sequential": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.581,
+          "latency_p95_s": 1.065,
+          "stale_actions_executed": 2,
+          "model_calls": 10
+        }
+      },
+      "random_seed2": {
+        "concurrent": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.227,
+          "latency_p95_s": 0.444,
+          "stale_actions_executed": 0,
+          "model_calls": 7
+        },
+        "sequential": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.613,
+          "latency_p95_s": 0.911,
+          "stale_actions_executed": 2,
+          "model_calls": 10
+        }
+      },
+      "random_seed3": {
+        "concurrent": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.454,
+          "latency_p95_s": 0.464,
+          "stale_actions_executed": 0,
+          "model_calls": 12
+        },
+        "sequential": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.795,
+          "latency_p95_s": 0.846,
+          "stale_actions_executed": 3,
+          "model_calls": 11
+        }
+      },
+      "random_seed4": {
+        "concurrent": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.22,
+          "latency_p95_s": 0.454,
+          "stale_actions_executed": 0,
+          "model_calls": 10
+        },
+        "sequential": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.77,
+          "latency_p95_s": 1.057,
+          "stale_actions_executed": 3,
+          "model_calls": 11
+        }
+      },
+      "random_seed5": {
+        "concurrent": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.222,
+          "latency_p95_s": 0.447,
+          "stale_actions_executed": 0,
+          "model_calls": 8
+        },
+        "sequential": {
+          "tasks_completed": "4/4",
+          "latency_p50_s": 0.624,
+          "latency_p95_s": 1.043,
+          "stale_actions_executed": 2,
+          "model_calls": 10
+        }
+      }
+    }
+  },
+  "ablations": {
+    "sequential": {
+      "tasks_completed": "4/4",
+      "latency_p50_s": 0.844,
+      "latency_p95_s": 1.057,
+      "latency_s_by_task": {
+        "submit": 1.05,
+        "save": 0.844,
+        "settings": 0.574,
+        "profile": 1.057
+      },
+      "stale_actions_executed": 3,
+      "invalidated_before_execution": 0,
+      "model_calls": 11,
+      "cost_proxy_tokens": 14960
+    },
+    "sequential+revalidate": {
+      "tasks_completed": "4/4",
+      "latency_p50_s": 0.72,
+      "latency_p95_s": 1.051,
+      "latency_s_by_task": {
+        "submit": 1.05,
+        "save": 0.72,
+        "settings": 0.567,
+        "profile": 1.051
+      },
+      "stale_actions_executed": 0,
+      "invalidated_before_execution": 4,
+      "model_calls": 11,
+      "cost_proxy_tokens": 14960
+    },
+    "sequential+revalidate+early_exit": {
+      "tasks_completed": "4/4",
+      "latency_p50_s": 0.386,
+      "latency_p95_s": 0.6,
+      "latency_s_by_task": {
+        "submit": 0.593,
+        "save": 0.386,
+        "settings": 0.342,
+        "profile": 0.6
+      },
+      "stale_actions_executed": 0,
+      "invalidated_before_execution": 3,
+      "model_calls": 11,
+      "cost_proxy_tokens": 13640
+    },
+    "concurrent_no_speculation": {
+      "tasks_completed": "4/4",
+      "latency_p50_s": 0.349,
+      "latency_p95_s": 0.59,
+      "latency_s_by_task": {
+        "submit": 0.59,
+        "save": 0.349,
+        "settings": 0.342,
+        "profile": 0.588
+      },
+      "stale_actions_executed": 0,
+      "invalidated_before_execution": 2,
+      "model_calls": 7,
+      "cost_proxy_tokens": 8660
+    },
+    "concurrent": {
+      "tasks_completed": "4/4",
+      "latency_p50_s": 0.226,
+      "latency_p95_s": 0.441,
+      "latency_s_by_task": {
+        "submit": 0.441,
+        "save": 0.226,
+        "settings": 0.221,
+        "profile": 0.44
+      },
+      "stale_actions_executed": 0,
+      "invalidated_before_execution": 2,
+      "model_calls": 7,
+      "cost_proxy_tokens": 8660
+    }
+  },
+  "sensitivity_sweep": [
+    {
+      "model_latency_s": 0.3,
+      "action_token_at_s": 0.147,
+      "sequential": {
+        "tasks_completed": "4/4",
+        "latency_p50_s": 0.545,
+        "latency_p95_s": 0.753,
+        "stale_actions_executed": 3,
+        "model_calls": 11
+      },
+      "concurrent": {
+        "tasks_completed": "4/4",
+        "latency_p50_s": 0.148,
+        "latency_p95_s": 0.149,
+        "stale_actions_executed": 0,
+        "model_calls": 7
+      }
+    },
+    {
+      "model_latency_s": 0.45,
+      "action_token_at_s": 0.22,
+      "sequential": {
+        "tasks_completed": "4/4",
+        "latency_p50_s": 0.839,
+        "latency_p95_s": 1.055,
+        "stale_actions_executed": 3,
+        "model_calls": 11
+      },
+      "concurrent": {
+        "tasks_completed": "4/4",
+        "latency_p50_s": 0.228,
+        "latency_p95_s": 0.44,
+        "stale_actions_executed": 0,
+        "model_calls": 7
+      }
+    },
+    {
+      "model_latency_s": 0.7,
+      "action_token_at_s": 0.342,
+      "sequential": {
+        "tasks_completed": "3/4",
+        "latency_p50_s": 1.253,
+        "latency_p95_s": 1.272,
+        "stale_actions_executed": 2,
+        "model_calls": 9
+      },
+      "concurrent": {
+        "tasks_completed": "4/4",
+        "latency_p50_s": 0.351,
+        "latency_p95_s": 0.684,
+        "stale_actions_executed": 0,
+        "model_calls": 7
+      }
+    },
+    {
+      "model_latency_s": 1.0,
+      "action_token_at_s": 0.489,
+      "sequential": {
+        "tasks_completed": "1/4",
+        "latency_p50_s": 1.553,
+        "latency_p95_s": 1.553,
+        "stale_actions_executed": 4,
+        "model_calls": 7
+      },
+      "concurrent": {
+        "tasks_completed": "4/4",
+        "latency_p50_s": 0.497,
+        "latency_p95_s": 0.978,
+        "stale_actions_executed": 0,
+        "model_calls": 7
+      }
+    },
+    {
+      "model_latency_s": 1.5,
+      "action_token_at_s": 0.733,
+      "sequential": {
+        "tasks_completed": "1/4",
+        "latency_p50_s": 3.054,
+        "latency_p95_s": 3.054,
+        "stale_actions_executed": 4,
+        "model_calls": 6
+      },
+      "concurrent": {
+        "tasks_completed": "4/4",
+        "latency_p50_s": 0.741,
+        "latency_p95_s": 1.466,
+        "stale_actions_executed": 0,
+        "model_calls": 7
+      }
+    }
+  ],
+  "simulated_note": "Headline numbers are simulated by construction: mock model latency/action-token timing are chosen assumptions, not measured from a real model."
+}

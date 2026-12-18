@@ -1,0 +1,30 @@
+# Optional dependencies for real mode. The simulated demo, benchmark
+# and tests need NONE of these (stdlib only).
+# Real model + Whisper API use OPENAI_API_KEY + stdlib http.client
+# persistent-connection pool (no SDK); httpx is an optional transport.
+
+# --- screen capture / mouse ---
+mss>=9.0        # fastest screenshot capture (recommended)
+Pillow>=10.0    # ImageGrab fallback + region-hash/OCR image decoding
+pyautogui>=0.9  # real mouse clicks for --execute (dry-run is default)
+
+# --- semantic element maps (--element-provider) ---
+# pytesseract>=0.3.10   # OCR; also needs tesseract-ocr system binary
+# easyocr>=1.7          # OCR alternative (heavy: torch)
+# pywinauto>=0.6        # UI-tree, Windows only
+# atomacos>=3.0         # UI-tree, macOS Accessibility (grant permission)
+# pyatspi               # UI-tree, Linux AT-SPI (usually system package)
+# opencv-python>=4.8    # template matching (+ numpy)
+
+# --- speech recognition (--asr) + microphone ---
+# faster-whisper>=1.0   # local Whisper ASR (downloads model weights)
+# vosk>=0.3.45          # offline streaming ASR; set VOSK_MODEL_PATH
+# SpeechRecognition>=3.10
+# sounddevice>=0.4      # microphone capture (preferred)
+# pyaudio>=0.2.14       # microphone capture alternative
+
+# --- WebRTC streaming (--webrtc) ---
+# aiortc>=1.9           # peer connections + sender tracks (pulls in av/PyAV)
+# websockets>=12        # only for --webrtc-signaling websocket relay
+# httpx>=0.27           # optional persistent HTTP transport for model calls
+#                       # (default: stdlib http.client pool)
